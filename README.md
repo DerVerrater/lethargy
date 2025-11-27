@@ -144,3 +144,51 @@ dpkg-parsechangelog --show-field Version | sed -e 's/-[^-]*$//'
 
 Other fields can be queried, as well. Source-package name, release status/suite ("UNRELEASED", "unstable", "boookworm", "trixie"), and urgency (but I don't think I care about that one).
 
+## Pass yaml-list to a task as a shell-list
+
+In short: You don't.
+
+```yaml
+# This does not work. It's a syntax/type error
+- name: Print a list
+  run: echo ${INPUT_DEMO}
+  with:
+    demo:
+      - one
+      - another
+      - third
+      - several words in one arg index
+      - two
+```
+
+Instead, make a string that *looks* like a list.
+
+```yaml
+- name: Print a list
+  run: echo ${INPUT_DEMO}
+  # or, let the YAML interpolation do it
+  # run: echo ${{ inputs.demo }}
+  with:
+    demo: >
+      one
+      another
+      third
+      several words in one arg index
+      two
+```
+
+The different line wrapping options are important.
+
+- `>` strips the extra spaces from the front, and the newlines from the back. The result is a string `"one another third several words in one"`... etc.
+- `|` strips the extra spaces from the front, but *leaves* the newlines at the back. If a pipe is used in the above example, the result is the shell script:
+
+```sh
+echo one
+another
+third
+several words in one arg index
+two
+```
+
+I.e.: the list of things becomes a list of *commands.*
+
