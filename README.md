@@ -117,3 +117,30 @@ Vars include:
 | github.ref | GITHUB_REF |
 
 ... and some others. I'll have to find them, I guess.
+
+# How to _
+
+## Get list of binary packages (.debs)
+
+Debhelper's `dh_listpackages` tool will inspect the d/control file for the list of `Package:` blocks.
+
+Combine this with architecture and version information to get the full .deb file names of all build results.
+
+## Get build env architecture
+
+`dpkg --print-architecture` prints the arch name.
+
+`dpkg-architecture` can be used to manipulate the arch settings, which may be useful for cross-compilation and emulation environments.
+
+## Get package version
+
+`dpkg-parsechangelog` will read d/changelog for all sorts of info. The `--show-field Version` filter gets the full Debian-ized version. Getting only the upstream name requires filtering through `sed`.
+
+e.g.:
+
+```sh
+dpkg-parsechangelog --show-field Version | sed -e 's/-[^-]*$//'
+```
+
+Other fields can be queried, as well. Source-package name, release status/suite ("UNRELEASED", "unstable", "boookworm", "trixie"), and urgency (but I don't think I care about that one).
+
