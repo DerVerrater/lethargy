@@ -1,3 +1,119 @@
 # auto-debian
 
 Utilities for automating Debian package builds through GitHub Actions workflow scripts.
+
+- Some info will be fed in from the workflow
+    * private apt archives
+    * build tools
+    * List of target architectures
+    * Package signing key (to sign the .dsc and such)
+- Some will be learned from the package
+    * Build-Deps
+    * Debian version
+    * Binary package names
+        - plural!
+        - listed in d/control's `Package:` stanzas
+
+## Options for speeding up an execution
+
+- Feed apt cache into the Actions "tool cache"
+    * gotta learn where it is and how it works
+- Pre-build Docker images with some tools already installed
+    * such as the GH Actions replacement scripts, and gt-tool
+
+## Support for Debian's own build env tools?
+
+Will there be support for pbuilder and/or sbuilder? These are used to ensure a known build environment, which *doesn't* include any host tooling. The container-based execution will do most of the same stuff, but these tools are made specifically to solve the known-environment problem and will do a better job. They also want to do things that don't quite work right in Docker (by default).
+
+## Architecture selection
+
+With pbuilder/sbuilder and the right Qemu tools, we can create and use a chroot with a foreign architecture. `git buildpackage --git-architecture=arm64` is sufficient for building an ARM package from an x86 host.
+
+Or, we can require that the whole job runner is the target architecture. This would be achieved with real ARM runners... which, for practical reasons, might secretly be Qemu emulation on an x86 host. Either way, it becomes an infra concern, not an explicit component of *this* toolset.
+
+# Tools
+
+**In-container tools**
+
+- `actions/checkout` replacement
+- gt-tool, for release-attachments
+- artifact-collector
+    * find the 1+ binary packages
+    * DSC file
+    * and maybe collect source tarball(s) & build logs
+- pkg-info util
+    * easy/short version of `dpkg-parsechangelog`
+
+**Out-container tools**
+
+- apt repo configuration
+    * For extra repos (to get gt-tool)
+- Use toolcache to hold apt cache between runs
+- declarative extra tool install
+    * an "action replacement" to install extra pre-build-depends (e.g. git-buildpackage)
+
+# Container image contents
+
+1. Just an apt list install "action"
+2. 
+
+# Workflows
+
+1. `gbp` based, operating out of the repo at all times
+2. Separate source prep and binary build stages
+    * `gbp export-orig` and `dpkg-source -b .` to produce source tarballs
+    * Secondary job(s) that take these and run the build process
+
+# Goal sequence
+
+1. Move to a stock Debian image
+    - Not using Node's Debian variant
+    - Will have to write lots of verbose workflow yaml files
+    - **Key:** Configure additional Apt source (to find custom tools)
+2. Build custom tools
+3. Bundle custom tools in a custom image
+    * and then use it in place of the stock one.
+
+# GHA Inner workings
+
+## `with:` blocks
+
+Values passed in via a `with:` block are implemented as env vars.
+
+```yaml
+- name: echo a thing
+  run: echo ${INPUT_MYARG}
+  with:
+    myarg: "hello, world"
+```
+
+The with-arg "myarg" becomes "INPUT_MYARG" as an environment variable.
+
+I'm not sure what happens to dashes and underscores. Probably left as-is.
+
+## Yaml vars
+
+The workflow scripts have variables, whose values are extracted with the `${{ }}` syntax. These sorta look like environment and shell variables, but they are not. These are not guaranteed to exist by the time execution enters the container -- `${{ secrets.RELEASE_KEY_GITEA }}` only exists *outside* the container until something is done to put it in.
+
+E.g.:
+
+```yaml
+- name: Yaml-var to container env-var
+  run: echo I\'m leaking a secret! ${INPUT_PASSTHROUGH}
+  with:
+    passthrough: ${{ secrets.RELEASE_KEY_GITEA }}
+```
+
+The variable `secrets.RELEASE_KEY_GITEA` never exists inside the container. It is evaluated by the workflow script interpreter (act_runner, for Gitea), and the result assigned to an env var for the next in-container command.
+
+## Double-duty variables
+
+Some variables appear to exist as both yaml and shell variables. I don't know if they are kept in sync, or how that happens.
+
+Vars include:
+
+| yaml | shell |
+|-|-|
+| github.ref | GITHUB_REF |
+
+... and some others. I'll have to find them, I guess.
