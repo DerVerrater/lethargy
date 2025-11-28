@@ -89,7 +89,7 @@ Values passed in via a `with:` block are implemented as env vars.
 
 The with-arg "myarg" becomes "INPUT_MYARG" as an environment variable.
 
-I'm not sure what happens to dashes and underscores. Probably left as-is.
+~~I'm not sure what happens to dashes and underscores. Probably left as-is.~~ [They are left as-is, which can cause problems](#inputs).
 
 ## Yaml vars
 
