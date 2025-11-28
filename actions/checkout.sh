@@ -13,4 +13,4 @@ if [ -z ${GITHUB_REPOSITORY} ]; then
     exit 2
 fi
 
-GIT_ASKPASS=/actions/askpass.sh git clone --depth 1 "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git
+GIT_ASKPASS=/actions/askpass.sh git clone --depth 1 "${GITHUB_SERVER_URL}"/"${GITHUB_REPOSITORY}".git
