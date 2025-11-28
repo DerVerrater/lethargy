@@ -27,7 +27,7 @@ if [ -z ${INPUT_SIGNED_BY} ]; then
     exit 5;
 fi
 
-cat > /etc/apt/sources.list.d/custom.list << EOF
+cat > /etc/apt/sources.list.d/custom.sources << EOF
 Types: ${INPUT_TYPES}
 URIs: ${INPUT_URIS}
 Suites: ${INPUT_SUITES}
