@@ -8,4 +8,4 @@ gt-tool \
  -r ${INPUT_REPO} \
  upload-release \
  ${INPUT_RELEASE} \
- ${INPUT_FILEs}
+ ${INPUT_FILES}
