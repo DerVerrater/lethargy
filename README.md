@@ -27,7 +27,7 @@ Will there be support for pbuilder and/or sbuilder? These are used to ensure a k
 
 ## Architecture selection
 
-With pbuilder/sbuilder and the right Qemu tools, we can create and use a chroot with a foreign architecture. `git buildpackage --git-architecture=arm64` is sufficient for building an ARM package from an x86 host.
+With pbuilder/sbuilder and the right Qemu tools, we can create and use a chroot with a foreign architecture. `git buildpackage --git-pbuilder --git-arch=arm64` is sufficient for building an ARM package from an x86 host... provided you have pbuilder installed and an arm64 chroot set up already.
 
 Or, we can require that the whole job runner is the target architecture. This would be achieved with real ARM runners... which, for practical reasons, might secretly be Qemu emulation on an x86 host. Either way, it becomes an infra concern, not an explicit component of *this* toolset.
 
