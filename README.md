@@ -160,6 +160,48 @@ References:
 - https://unix.stackexchange.com/questions/23659/can-shell-variable-name-include-a-hyphen-or-dash
 - https://stackoverflow.com/questions/36989263/why-cant-environment-variables-with-dashes-be-accessed-in-bash-4-1-2
 
+## Outputs
+
+Jobs can have named outputs whose values are filled by the steps they run. Individual tasks write output to the file `${GITHUB_OUTPUT}`. To associate outputs with their job and step, an `id:` must be provided. The example uses key-value pairs, which allows for a nicer syntax when extracting the data elsewhere in the workflow.
+
+```yaml
+# Snippets taken from GitHub docs (link below).
+# Annotations are my own.
+
+# First job, running tasks that write some output data
+---
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    outputs:
+      output1: ${{ steps.step1.outputs.test }}
+      output2: ${{ steps.step2.outputs.test }}
+    steps:
+      - id: step1
+        run: echo "test=hello" >> "$GITHUB_OUTPUT"
+      - id: step2
+        run: echo "test=world" >> "$GITHUB_OUTPUT"
+...
+
+# Second job, reading the data output from the first
+---
+jobs:
+  job2:
+    runs-on: ubuntu-latest
+    needs: job1 # Depend on job1 so things are ordered properly
+    steps:
+      - env:
+          # variable names have changed from `steps...` to `needs.job1.outputs.<var>`
+          OUTPUT1: ${{needs.job1.outputs.output1}}
+          OUTPUT2: ${{needs.job1.outputs.output2}}
+        run: echo "$OUTPUT1 $OUTPUT2"
+...
+```
+
+References:
+
+- https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs#defining-and-using-job-outputs
+
 # How to _
 
 ## Get list of binary packages (.debs)
