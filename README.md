@@ -54,8 +54,10 @@ Or, we can require that the whole job runner is the target architecture. This wo
 
 # Container image contents
 
-1. Just an apt list install "action"
-2. 
+1. Nothing. You're expected to start with Debian and use workflow steps to get the tools before using them.
+2. Just an apt list install "action" so you can go straight to installing workflow-deps.
+3. Preinstall as much as you want (via a custom base image)
+    * Installing a package that's already installed doesn't break anything, making this functionally a trivially easy caching tool.
 
 # Workflows
 
