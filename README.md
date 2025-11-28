@@ -118,6 +118,46 @@ Vars include:
 
 ... and some others. I'll have to find them, I guess.
 
+## Inputs
+
+Inputs are the key-value pairs in the `with:` block.
+
+```yaml
+jobs:
+  example-job:
+    runs-on: ...
+    steps:
+      - name: Post program on Releases page
+        run: echo ${INPUT_FOO} ${INPUT_BAR}
+        with:
+          foo: hello # these
+          bar: world # things
+```
+
+Their names are capitalized, prefixed with `INPUT_`, and then passed through to the program as an environment variable.
+
+**The problem with dashes**
+
+Inputs with dashes in their names are translated the same way -- capitalized and prefixed. The problem is that dashes aren't valid characters for a shell variable.
+
+The `env` program will let you create such variables before starting a new program:
+
+```sh
+$ env 'my-hyphenated-variable=hello' /bin/bash
+$ name='my-hyphenated-variable'
+$ echo ${!name}
+hello
+```
+
+This specific example, spawning bash trying to print the variable anyway, stopped working during the Bash 4.x release. Apparently it had to do with the ShellShock hack from several years ago.
+
+
+
+References:
+
+- https://unix.stackexchange.com/questions/23659/can-shell-variable-name-include-a-hyphen-or-dash
+- https://stackoverflow.com/questions/36989263/why-cant-environment-variables-with-dashes-be-accessed-in-bash-4-1-2
+
 # How to _
 
 ## Get list of binary packages (.debs)
