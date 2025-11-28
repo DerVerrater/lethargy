@@ -27,10 +27,13 @@ if [ -z "${INPUT_SIGNED_BY}" ]; then
     exit 5;
 fi
 
+# Store the key in a file to be referenced by the apt source
+echo "${INPUT_SIGNED_BY}" > /etc/apt/keyrings/custom.asc
+
 cat > /etc/apt/sources.list.d/custom.sources << EOF
 Types: ${INPUT_TYPES}
 URIs: ${INPUT_URIS}
 Suites: ${INPUT_SUITES}
 Components: ${INPUT_COMPONENTS}
-Signed-By: ${INPUT_SIGNED_BY}
+Signed-By: /etc/apt/keyrings/custom.asc
 EOF
