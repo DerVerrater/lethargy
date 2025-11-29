@@ -1,0 +1,26 @@
+lethargy (0.1.0-1) UNRELEASED; urgency=medium
+
+  * Initial commit
+  * First day of notes and planning
+  * Adopt the checkout replacement from rcalc-build
+  * Add some extra how-to (blank)s to the notes
+  * More notes about passing lists to tasks
+  * Update checkout.sh to use env vars, add manual
+  * Impl release-attachment, give it a manual
+  * Add notes on GHA Inputs, and the problem of dashes
+  * Add a setup-apt-source script and it's manual
+  * Update the doc/index.md file to include new docs
+  * Fix: Quote the checkout.sh variables properly
+  * Fix: apt source must be a ".sources" for DEB822
+  * Fix: quote all the var expansions in setup-apt-src
+  * Fix: write the key to file and point to it
+  * Fix: Lowercase letter in release-attachment.sh
+  * Fix the gbp cross-arch command example
+  * Strike question about env-vars with dashes. Known.
+  * Update possibilities for container contents
+  * Notes on GHA outputs
+  * Add a Debian package finding tool
+  * And link it in the index page
+  * Mark all scripts as executable
+
+ -- Robert Garrett <robertgarrett404@gmail.com>  Fri, 28 Nov 2025 20:08:13 -0600

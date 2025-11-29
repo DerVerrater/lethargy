@@ -1,0 +1,16 @@
+Source: lethargy
+Maintainer: Robert Garrett <robertgarrett404@gmail.com>
+Section: misc
+Priority: optional
+Standards-Version: 4.7.0
+Build-Depends: debhelper-compat (= 13)
+
+Package: lethargy
+Architecture: all
+Depends:
+ git,
+ gt-tool,
+ ${misc:Depends},
+Description: Install-able and non-JS versions of basic GitHub Actions
+ GitHub Actions doesn't have a package manager, which is dumb. This package is
+ an experimental version of a GHA flow, but with dpkg as the package manager.
