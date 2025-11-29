@@ -13,7 +13,6 @@ PKG_ARCH="$(dpkg --print-architecture)"
 package_files=($(
 for PKG in ${PKG_NAMES[@]}; do
     echo ${PKG}_${PKG_VERSION}_${PKG_ARCH}.deb
-    echo ${PKG}-dbgsym_${PKG_VERSION}_${PKG_ARCH}.deb
 done
 ))
 
