@@ -1,4 +1,7 @@
-lethargy (0.1.0-1) UNRELEASED; urgency=medium
+lethargy (0.1.0-1) unstable; urgency=medium
+
+  * Mark the first release of this weird new tool. Now to figure out how to
+    get it into the build environment in the first place...
 
   * Initial commit
   * First day of notes and planning
@@ -23,4 +26,4 @@ lethargy (0.1.0-1) UNRELEASED; urgency=medium
   * And link it in the index page
   * Mark all scripts as executable
 
- -- Robert Garrett <robertgarrett404@gmail.com>  Fri, 28 Nov 2025 20:08:13 -0600
+ -- Robert Garrett <robertgarrett404@gmail.com>  Fri, 28 Nov 2025 21:28:17 -0600
