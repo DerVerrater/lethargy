@@ -276,3 +276,14 @@ two
 
 I.e.: the list of things becomes a list of *commands.*
 
+## Un-shallow a Git repo
+
+```sh
+git fetch --unshallow
+git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+
+# Then fetch again to learn all the "new" branches and such
+git fetch
+```
+
+I don't know Git nearly well enough to explain what this does or why it's important that it does those things. The short version is that it clears the dummy commits (from the truncated history) and then makes all the remote branches visible. From here, you can fetch, pull, and checkout the other branches.
