@@ -9,15 +9,18 @@ set -e
 # the source package.
 PKG_NAMES=($(dh_listpackages))
 PKG_VERSION="$(dpkg-parsechangelog --show-field Version)"
+PKG_UPSTREAM_VERSION="$(echo ${PKG_VERSION} | sed -e 's/-[^-]*$//')"
 PKG_ARCH="$(dpkg --print-architecture)"
 package_files=($(
 for PKG in ${PKG_NAMES[@]}; do
     echo ${PKG}_${PKG_VERSION}_${PKG_ARCH}.deb
-    echo ${PKG}-dbgsym_${PKG_VERSION}_${PKG_ARCH}.deb
 done
 ))
 
 # Print to standard out for the Actions page to show what we found.
 echo "debs=${package_files[@]}"
+echo "deb_version_upstream=${PKG_UPSTREAM_VERSION}"
+
 # and then to the output var so the next step can use it.
 echo "debs=${package_files[@]}" >> "${GITHUB_OUTPUT}"
+echo "deb_version_upstream=${PKG_UPSTREAM_VERSION}" >> "${GITHUB_OUTPUT}"
