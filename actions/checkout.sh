@@ -22,4 +22,17 @@ if [ ! -z ${INPUT_REF} ]; then
     GIT_REF=${INPUT_REF}
 fi
 
-GIT_ASKPASS=/actions/askpass.sh git clone --depth 1 -b ${GIT_REF} "${GITHUB_SERVER_URL}"/"${GITHUB_REPOSITORY}".git
+# Optional options get accumulated to a CMD string. This way there can be
+# empty contributions from some settings.
+GIT_CMD_INFIX=""
+
+case "${INPUT_DEPTH}" in
+    "") # Default to a depth of 1
+        GIT_CMD_INFIX+="--depth 1";;
+    "0") # Append nothing when asked to get a full clone.
+        GIT_CMD_INFIX+="";;
+    *) # For all other numbers, pass through as-is (Git will handle bad values)
+        GIT_CMD_INFIX+="--depth ${INPUT_DEPTH}";;
+esac
+
+GIT_ASKPASS=/actions/askpass.sh git clone ${GIT_CMD_INFIX} -b ${GIT_REF} "${GITHUB_SERVER_URL}"/"${GITHUB_REPOSITORY}".git
