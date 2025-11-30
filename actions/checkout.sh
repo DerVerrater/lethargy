@@ -35,4 +35,4 @@ case "${INPUT_DEPTH}" in
         GIT_CMD_INFIX+="--depth ${INPUT_DEPTH}";;
 esac
 
-GIT_ASKPASS=/actions/askpass.sh git clone ${GIT_CMD_INFIX} -b ${GIT_REF} "${GITHUB_SERVER_URL}"/"${GITHUB_REPOSITORY}".git
+GIT_ASKPASS=/actions/lib/askpass.sh git clone ${GIT_CMD_INFIX} -b ${GIT_REF} "${GITHUB_SERVER_URL}"/"${GITHUB_REPOSITORY}".git
