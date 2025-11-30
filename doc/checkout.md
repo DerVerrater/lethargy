@@ -9,18 +9,23 @@ jobs:
     steps:
       - name: Checkout repository
         run: /actions/checkout.sh
-        env:
-          RELEASE_KEY_GITEA: ${{ secrets.RELEASE_KEY_GITEA }}
+        with:
+          ref: 'trunk'
+          # Optional. Specify a git-ref to checkout.
+          # Defaults to empty string, which uses the origin repository's
+          #   default branch (usually "main", "master", or "trunk")
+          depth: 0
+          # Optional. Specify a history depth to download.
+          # Defaults to 1. Use 0 for a full clone.
       - name: Next task
         run: ...
         ...
 ```
 
-For now, the auth token to clone the repo must be defined as a repo secret. This secret can be named what ever you like, but the environment variable **MUST** be named `RELEASE_KEY_GITEA`.
-
 # TODO:
 
-- Additional options through the `with:` key.
-    * select ref (branch, tag, commit)
-    * history depth (shallow, or n-commits deep, other branches, tags, etc)
-- Use same auth mechanism as GHA's official actions/checkout, remove silly custom token pass-through.
+- Add inputs to specify Git address
+    * In case the repo being cloned isn't the one triggering the workflow 
+    * e.g.: a single, centralized automation repo for several code repos within an organization.
+- Support SSH transport.
+    * Right now, everything is assumed to be HTTP transport.
