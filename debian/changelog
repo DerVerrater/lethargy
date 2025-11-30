@@ -1,3 +1,19 @@
+lethargy (0.2.0-1) unstable; urgency=medium
+
+  * deb-find-pkgs: don't assume dbgsym variants
+  * Add support for specifying a git-ref to checkout
+  * Switch askpass.sh to use GITHUB_TOKEN instead
+  * Implement git-clone depth parameter
+  * Update checkout.md documentation
+  * Add note about unshallowing a git repo
+  * Add versioning info outputs to deb-find-pkgs.sh
+  * Add script to publish .debs to Gitea's apt archive
+  * Mark apt-registry-gitea.sh as executable
+  * Make a second binary package, "lethargy-setup"
+  * Create new .install file for new pkg, fix deps
+
+ -- Robert Garrett <robertgarrett404@gmail.com>  Sun, 30 Nov 2025 14:49:44 -0600
+
 lethargy (0.1.0-1) unstable; urgency=medium
 
   * Mark the first release of this weird new tool. Now to figure out how to
