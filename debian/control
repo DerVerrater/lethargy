@@ -8,7 +8,6 @@ Build-Depends: debhelper-compat (= 13)
 Package: lethargy
 Architecture: all
 Depends:
- git,
  gt-tool,
  ${misc:Depends},
 Description: Install-able and non-JS versions of basic GitHub Actions
@@ -17,7 +16,9 @@ Description: Install-able and non-JS versions of basic GitHub Actions
 
 Package: lethargy-setup
 Architecture: all
-Depends: ${misc:Depends}
+Depends:
+ git,
+ ${misc:Depends}
 Description: Lethargy's container bootstrapping utilities
  The setup-apt-source and checkout "actions" replacement scripts from the
  Lethargy project. These are meant to be enough to comfortably set up a

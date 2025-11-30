@@ -1,1 +1,3 @@
-actions/
+actions/apt-registry-gitea.sh
+actions/deb-find-pkgs.sh
+actions/release-attachment.sh
