@@ -14,3 +14,11 @@ Depends:
 Description: Install-able and non-JS versions of basic GitHub Actions
  GitHub Actions doesn't have a package manager, which is dumb. This package is
  an experimental version of a GHA flow, but with dpkg as the package manager.
+
+Package: lethargy-setup
+Architecture: all
+Depends: ${misc:Depends}
+Description: Lethargy's container bootstrapping utilities
+ The setup-apt-source and checkout "actions" replacement scripts from the
+ Lethargy project. These are meant to be enough to comfortably set up a
+ build environment through a GHA Workflow.
