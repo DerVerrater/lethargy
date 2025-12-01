@@ -15,14 +15,16 @@ PKG_ARCH="$(dpkg --print-architecture)"
 
 package_files=()
 
-# This still assumes the target arch is the host arch
-# (which is incorrect for cross-compilation)
+# Assumptions:
+# 1. host arch is target arch (no cross-compilation support right now)
+# 2. Repo is cloned to `${GITHUB_WORKSPACE}/<repo name>`
+# 3. Packages are left in the parent directory of the repo
 for pkg in ${PKG_NAMES_ARCH[@]}; do
-    package_files+=(${pkg}_${PKG_VERSION}_${PKG_ARCH}.deb)
+    package_files+=("${GITHUB_WORKSPACE}"/${pkg}_${PKG_VERSION}_${PKG_ARCH}.deb)
 done
 
 for pkg in ${PKG_NAMES_INDEP[@]}; do
-    package_files+=(${pkg}_${PKG_VERSION}_all.deb)
+    package_files+=("${GITHUB_WORKSPACE}"/${pkg}_${PKG_VERSION}_all.deb)
 done
 
 # Print to standard out for the Actions page to show what we found.
