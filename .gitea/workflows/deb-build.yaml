@@ -1,0 +1,73 @@
+---
+on:
+  workflow_dispatch:
+jobs:
+  fullbuild:
+    name: Build and Upload Packages to Gitea Registry
+    runs-on: ubuntu-latest
+    container:
+      image: debian:13
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}/lethargy
+    steps:
+      - name: Configure Additional (private) Apt Archive
+        working-directory: ${{ github.workspace }} # repo doesn't exist yet, use parent dir
+        run: |
+          echo "${INPUT_SIGNED_BY}" > /etc/apt/keyrings/custom.asc
+          cat > /etc/apt/sources.list.d/custom.sources << EOF
+          Types: ${INPUT_TYPES}
+          URIs: ${INPUT_URIS}
+          Suites: ${INPUT_SUITES}
+          Components: ${INPUT_COMPONENTS}
+          Signed-By: /etc/apt/keyrings/custom.asc
+          EOF
+        with:
+          types: deb
+          uris: ${{ github.server_url }}/api/packages/${{ github.repository_owner }}/debian
+          suites: trixie
+          components: main
+          signed_by: ${{ vars.APT_REPO_PUB_KEY }} # Verification is a public key, not a secret key.
+      - name: Install Tools
+        working-directory: ${{ github.workspace }}
+        run: >
+          apt-get update;
+          apt-get install -y 
+          lethargy
+          lethargy-setup
+          build-essential
+          git-buildpackage
+      - name: Checkout Repository
+        working-directory: ${{ github.workspace }}
+        run: /actions/checkout.sh
+        with:
+          ref: deb/trixie
+          depth: 0 # full clone
+      - name: Install Build-Deps from d/control
+        run: apt-get build-dep -y .
+      - name: Execute Build
+        run: gbp buildpackage --no-sign --git-submodules
+      - name: Scan for output packages
+        run: /actions/deb-find-pkgs.sh
+        id: pkg_scan
+      - name: Attach Files to Release
+        run: /actions/release-attachment.sh
+        working-directory: ${{ github.workspace }} # Move to parent dir where pkgs are located.
+        with:
+          release: v${{ steps.pkg_scan.outputs.deb_version_upstream }}
+          # The 'v' prefix puts the letter back on to match the git-tag.
+          url: ${{ github.server_url }}
+          owner: ${{ github.repository_owner }}
+          repo: lethargy
+          files: ${{ steps.pkg_scan.outputs.debs }}
+        env:
+          RELEASE_KEY_GITEA: ${{ secrets.RELEASE_KEY_GITEA }}
+      - name: Upload debs Debian Registry (Gitea built-in)
+        run: /actions/apt-registry-gitea.sh
+        with:
+          pkgs: ${{ steps.pkg_scan.outputs.debs }}
+          suite: trixie
+          components: main
+          archive_token: ${{ secrets.DEB_ARCHIVE_KEY_GITEA }}
+        working-directory: ${{ github.workspace }} # parent dir, again
+...
