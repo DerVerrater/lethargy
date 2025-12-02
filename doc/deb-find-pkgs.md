@@ -36,7 +36,3 @@ Outputs are available from the workflow variables `steps.<job_id>.outputs.debs` 
 Most of the inputs for release-attachment.sh have been omitted to minimize the amount of noise in the example.
 
 The `release:` text is prefixed with a 'v' because, in this hypothetical, the git-tag is "v1.2.3" but the `deb_version_upstream` output only says "1.2.3". The prefix puts it back so the release attachment matches the git-tag.
-
-# TODO
-
-Fix the outputs.debs pathing. They are the file names, but not the file paths. It would be simple enough to prepend a `../` to the list items, but that sucks. The script is called deb-*find*-pkgs.sh, and it should find them, not just name them.
