@@ -11,6 +11,9 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}/lethargy
     steps:
+      - name: Pre-install ca-certificates
+        working-directory: ${{ github.workspace }}
+        run: apt-get update; apt-get install -y ca-certificates
       - name: Configure Additional (private) Apt Archive
         working-directory: ${{ github.workspace }} # repo doesn't exist yet, use parent dir
         run: |
