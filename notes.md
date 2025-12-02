@@ -1,4 +1,4 @@
-# auto-debian
+# Notes & Such
 
 Utilities for automating Debian package builds through GitHub Actions workflow scripts.
 
