@@ -1,3 +1,14 @@
+lethargy (0.3.0-1) unstable; urgency=medium
+
+  * New release. The tool is finally capable of automating it's own build and
+    upload process without too many hacks for bootstrapping.
+
+  * Fix: Use the correct askpass.sh path
+  * Teach deb-find-pkgs about the "all" architecture
+  * Make deb-find-pkgs use absolute file paths
+
+ -- Robert Garrett <robertgarrett404@gmail.com>  Tue, 02 Dec 2025 10:34:01 -0600
+
 lethargy (0.2.0-1) unstable; urgency=medium
 
   * deb-find-pkgs: don't assume dbgsym variants
